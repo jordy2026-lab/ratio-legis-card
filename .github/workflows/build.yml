@@ -18,22 +18,36 @@ on:
   schedule:
     - cron: '0 0 * * *'  # Runs daily at midnight (00:00 UTC)
 
-# Serialize production deployments.
-concurrency:
-  group: pages-build
-  cancel-in-progress: false
-
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  continuous-delivery:
-    # Always build and validate every manually selected branch.
-    # Only main is allowed to publish to gh-pages.
+  validate:
+    name: Validate site build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler-cache: true
+
+      - name: Generate site for validation
+        run: bundle exec ruby ./scaffold.rb
+
+  deploy:
+    name: Publish GitHub Pages
+    needs: validate
+    # A manual run from master-template validates only; it cannot overwrite gh-pages.
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v5
