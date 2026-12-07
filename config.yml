@@ -1,60 +1,58 @@
 # ==========================================================
-# MASTER DIGITAL BUSINESS CARD
-# Reusable commercial template
-# Customize this file for each client before publishing.
+# TARJETA DIGITAL — CLIENTE PILOTO
+# Uvas y Natanael Cubo
+# Rama de prueba: demo-uvas-natanael
 # ==========================================================
 
-# DESIGN
-# Available themes: default, minimal-mono, editorial-serif,
-# neo-brutalism, glassmorphism, terminal-retro, paper-card, newsprint
-theme: glassmorphism
+# IDENTIDAD VISUAL
+theme: editorial-serif
 lang: "es"
-color_scheme: auto
+color_scheme: light
 
-# ANALYTICS (optional; leave blank when not supplied)
+# ANALYTICS
 google_analytics_id:
 
-# ==========================================================
-# BUSINESS IDENTITY
-# Replace these fields with verified client information.
-# ==========================================================
-
-title: "Tarjeta digital"
-avatar: "./images/avatar-placeholder.svg"
-name: "Nombre del negocio"
+# IDENTIDAD DEL NEGOCIO
+title: "Uvas y Natanael Cubo | Proyecto Editorial"
+avatar: "./images/logo-uvas-natanael.svg"
+name: "Uvas y Natanael Cubo"
 tagline: >-
-  Añade aquí una descripción profesional del negocio,
-  sus servicios y su propuesta de valor.
+  Proyecto editorial independiente. Libros para explorar la ciencia,
+  las matemáticas, la geometría, la astronomía, la filosofía y la historia.
+  Publicaciones en formato físico y digital para lectores curiosos
+  y amantes del conocimiento.
 
-# ==========================================================
-# CONTACT LINKS
-# Start empty. Add only links supplied and verified by the client.
-# Example:
-# links:
-#   - link:
-#       icon: "fa-solid fa-phone"
-#       text: "Llamar"
-#       url: "tel:+573001234567"
-#       alt: "Llamar al negocio"
-#       title: "Contacto telefónico"
-#       target: "_blank"
-# ==========================================================
+# CONTACTO — SOLO DATOS SUMINISTRADOS Y VERIFICADOS
+links:
+  - link:
+      icon: "fa-brands fa-whatsapp"
+      text: "WhatsApp · +57 305 272 9740"
+      url: "https://wa.me/573052729740?text=Hola%2C%20quiero%20conocer%20el%20cat%C3%A1logo%20de%20Uvas%20y%20Natanael%20Cubo."
+      alt: "Contactar a Uvas y Natanael Cubo por WhatsApp"
+      title: "WhatsApp de Uvas y Natanael Cubo"
+      target: "_blank"
+  - link:
+      icon: "fa-solid fa-envelope"
+      text: "Correo electrónico"
+      url: "mailto:uvas10253@gmail.com"
+      alt: "Enviar correo a Uvas y Natanael Cubo"
+      title: "Correo electrónico"
+      target: "_blank"
+  - link:
+      icon: "fa-brands fa-facebook"
+      text: "Facebook"
+      url: "https://www.facebook.com/profile.php?id=61595076518462"
+      alt: "Visitar Uvas y Natanael Cubo en Facebook"
+      title: "Facebook de Uvas y Natanael Cubo"
+      target: "_blank"
 
-links: []
-
-# ==========================================================
-# SOCIAL NETWORKS
-# Start empty. Add only the client's real profile URLs.
-# ==========================================================
-
+# REDES ADICIONALES — NO SE SUMINISTRARON OTRAS
 socials: []
 
-# ==========================================================
-# FOOTER
-# ==========================================================
-
-footer: >
-  Contacta con nosotros para conocer nuestros servicios.
+# PIE DE PÁGINA
+footer: >-
+  Proyecto editorial independiente. Explora nuestras publicaciones
+  y solicita información sobre el catálogo por WhatsApp.
 
 copyright: >
-  © {{ year }}. Todos los derechos reservados.
+  © {{ year }} Uvas y Natanael Cubo. Todos los derechos reservados.
