@@ -1,4 +1,5 @@
 name: 'Automatic build'
+
 on:
   push:
     branches:
@@ -17,19 +18,19 @@ on:
   schedule:
     - cron: '0 0 * * *'  # Runs daily at midnight (00:00 UTC)
 
-# Prevent racing pushes from overwriting each other on gh-pages.
-# `cancel-in-progress: false` lets every triggered build complete.
+# Serialize production deployments.
 concurrency:
   group: pages-build
   cancel-in-progress: false
 
-# Least-privilege token: only what `deploy.sh` needs to force-push to gh-pages.
 permissions:
   contents: write
 
 jobs:
   continuous-delivery:
-
+    # Always build and validate every manually selected branch.
+    # Only main is allowed to publish to gh-pages.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
