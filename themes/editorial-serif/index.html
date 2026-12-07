@@ -6,8 +6,8 @@
   <title>{{ title }}</title>
 
   <meta name="last-modified" content="{{ last_modified_at }}">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbf8f3">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14110d">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F8FAFF">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101D35">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -46,7 +46,7 @@
     </nav>
   {% endif %}
   <main class="container">
-    <p class="masthead">No. {{ last_modified_at | date: "%Y%m%d" | default: "01" }} &middot; {{ ui.personal_edition | default: 'The Personal Edition' }}</p>
+    <p class="masthead">No. {{ last_modified_at | date: "%Y%m%d" | default: "01" }} &middot; {% if lang == "es" %}Edición editorial{% else %}{{ ui.personal_edition | default: "The Personal Edition" }}{% endif %}</p>
     <hr class="masthead-rule" />
 
     <header class="profile">
@@ -58,7 +58,7 @@
     <hr class="rule" aria-hidden="true" />
 
     <section class="links" aria-label="{{ ui.selected_works | default: 'Selected works' }}">
-      <h2 class="section-label">{{ ui.selected_works | default: 'Selected Works & Channels' }}</h2>
+      <h2 class="section-label">{% if lang == "es" %}Publicaciones y canales{% else %}{{ ui.selected_works | default: "Selected Works & Channels" }}{% endif %}</h2>
       {% for item in links %}
         {% assign link = item.link %}
         <a href="{{ link.url }}" target="{{ link.target }}" class="link-button{% if link.latest %} link-latest{% endif %}" alt="{{ link.alt }}" title="{{ link.title }}">
@@ -69,7 +69,7 @@
       {% endfor %}
     </section>
 
-    <section class="button-container" aria-label="{{ ui.elsewhere | default: 'Find me elsewhere' }}">
+    <section class="button-container" aria-label="{% if lang == "es" %}Encuéntranos{% else %}{{ ui.elsewhere | default: "Find me elsewhere" }}{% endif %}">
       <h2 class="section-label">{{ ui.elsewhere | default: 'Elsewhere' }}</h2>
       <div class="button-group">
         {% for item in socials %}
