@@ -1,102 +1,60 @@
-
 # ==========================================================
 # MASTER DIGITAL BUSINESS CARD
-# Commercial reusable template - Version 1.0
+# Reusable commercial template
+# Customize this file for each client before publishing.
 # ==========================================================
 
 # DESIGN
+# Available themes: default, minimal-mono, editorial-serif,
+# neo-brutalism, glassmorphism, terminal-retro, paper-card, newsprint
 theme: glassmorphism
 lang: "es"
 color_scheme: auto
 
-# ANALYTICS
+# ANALYTICS (optional; leave blank when not supplied)
 google_analytics_id:
 
 # ==========================================================
 # BUSINESS IDENTITY
+# Replace these fields with verified client information.
 # ==========================================================
 
-title: "NOMBRE DE TU NEGOCIO"
-avatar: "./images/profile.jpeg"
-name: "NOMBRE DE TU NEGOCIO"
-
+title: "Tarjeta digital"
+avatar: "./images/avatar-placeholder.svg"
+name: "Nombre del negocio"
 tagline: >-
-  Escribe aquí la descripción profesional de tu negocio.
-  Presenta tus servicios, propuesta de valor y datos relevantes.
+  Añade aquí una descripción profesional del negocio,
+  sus servicios y su propuesta de valor.
 
 # ==========================================================
-# CONTACT BUTTONS
-# Customize the information for each new client.
+# CONTACT LINKS
+# Start empty. Add only links supplied and verified by the client.
+# Example:
+# links:
+#   - link:
+#       icon: "fa-solid fa-phone"
+#       text: "Llamar"
+#       url: "tel:+573001234567"
+#       alt: "Llamar al negocio"
+#       title: "Contacto telefónico"
+#       target: "_blank"
 # ==========================================================
 
-links:
-
-  - link:
-      icon: "fa-solid fa-phone"
-      text: "Llamar"
-      url: "tel:+57XXXXXXXXXX"
-      alt: "Llamar al negocio"
-      title: "Contacto telefónico"
-      target: "_blank"
-
-  - link:
-      icon: "fa-brands fa-whatsapp"
-      text: "WhatsApp"
-      url: "https://wa.me/57XXXXXXXXXX"
-      alt: "Contactar por WhatsApp"
-      title: "WhatsApp"
-      target: "_blank"
-
-  - link:
-      icon: "fa-solid fa-envelope"
-      text: "Correo electrónico"
-      url: "mailto:correo@tudominio.com"
-      alt: "Enviar correo electrónico"
-      title: "Correo electrónico"
-      target: "_blank"
-
-  - link:
-      icon: "fa-solid fa-globe"
-      text: "Sitio web"
-      url: "https://tudominio.com"
-      alt: "Visitar sitio web"
-      title: "Sitio web"
-      target: "_blank"
+links: []
 
 # ==========================================================
-# SOCIAL MEDIA
+# SOCIAL NETWORKS
+# Start empty. Add only the client's real profile URLs.
 # ==========================================================
 
-socials:
-
-  - social:
-      icon: "fa-brands fa-instagram"
-      url: "https://instagram.com/tuempresa"
-      title: "Instagram"
-      alt: "Instagram de la empresa"
-      target: "_blank"
-
-  - social:
-      icon: "fa-brands fa-facebook"
-      url: "https://facebook.com/tuempresa"
-      title: "Facebook"
-      alt: "Facebook de la empresa"
-      target: "_blank"
-
-  - social:
-      icon: "fa-brands fa-linkedin"
-      url: "https://linkedin.com/company/tuempresa"
-      title: "LinkedIn"
-      alt: "LinkedIn de la empresa"
-      target: "_blank"
+socials: []
 
 # ==========================================================
 # FOOTER
 # ==========================================================
 
 footer: >
-  Gracias por visitar nuestra tarjeta de presentación digital.
-  Contáctanos para conocer nuestros servicios.
+  Contacta con nosotros para conocer nuestros servicios.
 
 copyright: >
-  © {{ year }} TU EMPRESA. Todos los derechos reservados.
+  © {{ year }}. Todos los derechos reservados.
