@@ -1,0 +1,49 @@
+name: Validate digital card
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-card-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-validate:
+    name: Build and validate card identity
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v5
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+
+      - name: Generate static site
+        run: bundle exec ruby ./scaffold.rb
+
+      - name: Check generated output
+        run: |
+          test -s _output/index.html
+          ruby scripts/validate-card-output.rb
+
+      - name: Save preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: card-preview-${{ github.ref_name }}-${{ github.run_number }}
+          path: _output/
+          if-no-files-found: error
+          retention-days: 7
