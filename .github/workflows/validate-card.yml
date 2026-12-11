@@ -45,7 +45,7 @@ jobs:
       - name: Save preview artifact
         uses: actions/upload-artifact@v4
         with:
-          name: card-preview-${{ github.ref_name }}-${{ github.run_number }}
+          name: card-preview-${{ github.run_id }}
           path: _output/
           if-no-files-found: error
           retention-days: 7
