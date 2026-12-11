@@ -40,7 +40,7 @@ jobs:
       - name: Check generated output
         run: |
           test -s _output/index.html
-          ruby scripts/validate-card-output.rb
+          bundle exec ruby scripts/validate-card-output.rb
 
       - name: Save preview artifact
         uses: actions/upload-artifact@v4
