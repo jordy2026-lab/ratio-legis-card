@@ -3,10 +3,10 @@
 # This checks build output consistency; it does not prove that client-supplied
 # contact details are authentic or that external websites are reachable.
 
+require "cgi"
 require "date"
 require "uri"
 require "yaml"
-require "nokogiri"
 
 CONFIG_PATH = "config.yml"
 OUTPUT_DIR = "_output"
@@ -20,6 +20,15 @@ end
 
 def normalize_text(value)
   value.to_s.gsub(/\s+/, " ").strip
+end
+
+def visible_text(html)
+  text = html.to_s
+             .gsub(/<!--.*?-->/m, " ")
+             .gsub(/<script\b[^>]*>.*?<\/script>/im, " ")
+             .gsub(/<style\b[^>]*>.*?<\/style>/im, " ")
+             .gsub(/<[^>]+>/, " ")
+  CGI.unescapeHTML(text)
 end
 
 def validate_link_collection!(items, collection_name, rendered_hrefs)
@@ -56,9 +65,14 @@ expected_name = normalize_text(config["name"])
 fail_validation("config.yml must define a non-empty title.") if expected_title.empty?
 fail_validation("config.yml must define a non-empty name.") if expected_name.empty?
 
-document = Nokogiri::HTML(File.read(INDEX_PATH, encoding: "UTF-8"))
-rendered_title = normalize_text(document.at_css("title")&.text)
-body_text = normalize_text(document.at_css("body")&.text)
+html = File.read(INDEX_PATH, encoding: "UTF-8")
+title_match = html.match(/<title\b[^>]*>(.*?)<\/title>/im)
+fail_validation("Generated HTML has no title element.") unless title_match
+rendered_title = normalize_text(visible_text(title_match[1]))
+
+body_match = html.match(/<body\b[^>]*>(.*?)<\/body>/im)
+body_html = body_match ? body_match[1] : html
+body_text = normalize_text(visible_text(body_html))
 
 unless rendered_title == expected_title
   fail_validation("Generated page title does not match config.yml. Expected #{expected_title.inspect}; got #{rendered_title.inspect}.")
@@ -68,7 +82,11 @@ unless body_text.include?(expected_name)
   fail_validation("Generated page does not visibly contain the configured business name #{expected_name.inspect}.")
 end
 
-author_meta = document.at_css('meta[name="author"]')&.[]("content")
+author_tag = html.scan(/<meta\b[^>]*>/im).find do |tag|
+  tag.match?(/\bname\s*=\s*(["'])author\1/i)
+end
+author_match = author_tag&.match(/\bcontent\s*=\s*(["'])(.*?)\1/im)
+author_meta = author_match && CGI.unescapeHTML(author_match[2])
 if author_meta && normalize_text(author_meta) != expected_name
   fail_validation("Generated author metadata does not match the configured business name.")
 end
@@ -95,7 +113,11 @@ else
   end
 end
 
-rendered_hrefs = document.css("a[href]").map { |node| node["href"] }
+rendered_hrefs = html.scan(/<a\b[^>]*>/im).filter_map do |tag|
+  match = tag.match(/\bhref\s*=\s*(["'])(.*?)\1/im)
+  CGI.unescapeHTML(match[2]) if match
+end
+
 validate_link_collection!(config["links"], "links", rendered_hrefs)
 validate_link_collection!(config["socials"], "socials", rendered_hrefs)
 
