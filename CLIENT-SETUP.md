@@ -1,6 +1,6 @@
 # Guía de personalización de tarjetas digitales
 
-Esta guía se aplica a la rama de trabajo `master-template`.
+Esta guía describe cómo personalizar una tarjeta a partir de `master-template`. Puede consultarse desde la rama principal del repositorio y aplicarse en una rama o repositorio independiente por cliente.
 
 ## 1. Elegir una identidad visual
 
@@ -64,13 +64,13 @@ Ejemplo de WhatsApp:
 
 Usa el número internacional sin espacios, signos ni guiones en la URL de WhatsApp.
 
-## 5. Publicación segura
+## 5. Estado actual de compilación y publicación
 
-El workflow separa dos tareas:
-- `validate`: genera el sitio para comprobar que la configuración y el tema compilan.
-- `deploy`: publica únicamente cuando la referencia ejecutada es `main`.
+En esta fase, `.github/workflows/validate-card.yml` solo compila y valida la tarjeta, y guarda el resultado como artefacto de vista previa. No contiene ningún trabajo `deploy` y no publica en GitHub Pages ni en `gh-pages`.
 
-Una ejecución manual desde `master-template` debe validar el sitio, pero no publicar en `gh-pages`.
+El antiguo workflow de publicación automática fue retirado y `deploy.sh` está bloqueado. Por tanto, una compilación satisfactoria no implica que exista una publicación.
+
+La publicación segura se implementará posteriormente en un workflow independiente, con selección explícita del cliente, comprobación de identidad, aprobación y destino aislado. No habilites ni reutilices el mecanismo antiguo para publicar.
 
 ## 6. Lista de control antes de entregar
 
@@ -81,4 +81,6 @@ Una ejecución manual desde `master-template` debe validar el sitio, pero no pub
 - [ ] Canales no proporcionados omitidos.
 - [ ] Tema comprobado en móvil y escritorio.
 - [ ] Build de validación exitoso.
-- [ ] Publicación realizada desde la rama de producción autorizada.
+- [ ] Destino de publicación independiente del cliente definido.
+- [ ] Workflow de publicación aprobado y probado en un repositorio piloto.
+- [ ] Identidad y destino verificados antes de publicar.
