@@ -1,9 +1,11 @@
 name: Validate digital card
 
-on:
+"on":
   push:
     branches:
       - "**"
+      - "!gh-pages"
+      - "!backup/**"
   pull_request:
     branches:
       - main
